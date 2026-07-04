@@ -1,12 +1,20 @@
 
+/* =========================
+   NAVBAR SMOOTH SCROLL + OFFSET
+========================= */
 document.querySelectorAll('nav a').forEach(link => {
   link.addEventListener('click', function(e) {
     e.preventDefault();
+
     const id = this.getAttribute('href');
     const section = document.querySelector(id);
 
     if(section){
-      section.scrollIntoView({
+      const offset = 80; // height of header
+      const position = section.offsetTop - offset;
+
+      window.scrollTo({
+        top: position,
         behavior: 'smooth'
       });
     }
@@ -24,9 +32,7 @@ const buttons = document.querySelectorAll('.card button');
 const cartTotal = document.querySelector('.cart');
 cartTotal.innerText = "Cart Total: ₦0";
 
-
-
-buttons.forEach((btn, index) => {
+buttons.forEach(btn => {
   btn.addEventListener('click', () => {
 
     const card = btn.parentElement;
@@ -47,11 +53,11 @@ function updateCart() {
 
 
 /* =========================
-   REMOVE LAST ITEM (SIMPLE)
+   REMOVE LAST ITEM
 ========================= */
 const removeBtn = document.createElement('button');
 removeBtn.innerText = "Remove Last Item";
-removeBtn.style.marginTop = "10px";
+removeBtn.classList.add("action-btn");
 
 document.querySelector('#menu').appendChild(removeBtn);
 
@@ -65,11 +71,11 @@ removeBtn.addEventListener('click', () => {
 
 
 /* =========================
-   PAYMENT SYSTEM (SIMPLE)
+   PAYMENT SYSTEM
 ========================= */
 const payBtn = document.createElement('button');
 payBtn.innerText = "Proceed to Payment";
-payBtn.style.marginTop = "10px";
+payBtn.classList.add("action-btn");
 
 document.querySelector('#menu').appendChild(payBtn);
 
@@ -90,6 +96,9 @@ payBtn.addEventListener('click', () => {
 });
 
 
+/* =========================
+   SOCIAL ICON LINKS (FIXED)
+========================= */
 document.querySelectorAll('.social i').forEach(icon => {
   icon.addEventListener('click', () => {
 
@@ -108,13 +117,21 @@ document.querySelectorAll('.social i').forEach(icon => {
     if (icon.classList.contains('fa-tiktok')) {
       window.open('https://tiktok.com', '_blank');
     }
+
   });
 });
+
 
 /* =========================
    SCROLL ANIMATION
 ========================= */
 const sections = document.querySelectorAll('section');
+
+sections.forEach(sec => {
+  sec.style.opacity = "0";
+  sec.style.transform = "translateY(50px)";
+  sec.style.transition = "0.6s ease";
+});
 
 window.addEventListener('scroll', () => {
   sections.forEach(sec => {
@@ -127,18 +144,25 @@ window.addEventListener('scroll', () => {
       sec.style.transform = "translateY(0)";
     }
   });
-});
 
-/* INITIAL STATE */
-sections.forEach(sec => {
-  sec.style.opacity = "0";
-  sec.style.transform = "translateY(50px)";
-  sec.style.transition = "0.6s ease";
-});
-
-window.addEventListener("scroll", () => {
   document.querySelector("header").classList.toggle(
     "scrolled",
     window.scrollY > 50
   );
+});
+/* =========================
+   HAMBURGER MENU TOGGLE
+========================= */
+const menuToggle = document.getElementById('menu-toggle');
+const navbar = document.getElementById('navbar');
+
+menuToggle.addEventListener('click', () => {
+  navbar.classList.toggle('active');
+});
+
+/* CLOSE MENU WHEN CLICK LINK (MOBILE) */
+document.querySelectorAll('nav a').forEach(link => {
+  link.addEventListener('click', () => {
+    navbar.classList.remove('active');
+  });
 });

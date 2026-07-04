@@ -279,4 +279,77 @@ footer{
   background:#f4a261;
   color:#fff;
 }
+/* FIX ADD TO CART HOVER */
+.card button:hover{
+  background:#0d1b2a;
+  color:#fff;
+}
+
+/* STYLE JS BUTTONS SEPARATELY */
+.action-btn{
+  display: block;
+  margin: 15px auto;
+  padding: 12px 20px;
+  width: 260px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Remove button */
+.action-btn:first-of-type{
+  background: #ccc;
+  color: #000;
+}
+
+/* Payment button */
+.action-btn:last-of-type{
+  background: #1e1e1e;
+  color: #fff;
+}
+
+/* Space between buttons */
+.action-btn + .action-btn{
+  margin-top: 25px;
+}
+/* =========================
+   HAMBURGER MENU
+========================= */
+.menu-toggle{
+  display:none;
+  font-size:28px;
+  color:white;
+  cursor:pointer;
+}
+
+/* MOBILE NAV */
+@media(max-width:768px){
+
+  .menu-toggle{
+    display:block;
+  }
+
+  nav{
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    background:#0d1b2a;
+    flex-direction:column;
+    align-items:center;
+    display:none;
+  }
+
+  nav a{
+    padding:15px;
+    width:100%;
+    text-align:center;
+    border-top:1px solid rgba(255,255,255,0.1);
+  }
+
+  nav.active{
+    display:flex;
+  }
+}
 
